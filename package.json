@@ -1,0 +1,33 @@
+{
+  "name": "@beomsukoh/eagle-cli",
+  "version": "0.1.0",
+  "description": "Pure CLI wrapper for the Eagle app local API.",
+  "type": "module",
+  "bin": {
+    "eg": "dist/cli.js"
+  },
+  "files": [
+    "dist",
+    "README.md",
+    "LICENSE"
+  ],
+  "scripts": {
+    "build": "node ./scripts/build.mjs",
+    "check": "tsc --noEmit",
+    "dev": "tsx ./src/cli.ts",
+    "test": "vitest run",
+    "lint": "tsc --noEmit",
+    "ci": "pnpm check && pnpm test && pnpm build",
+    "prepack": "pnpm build"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "license": "MIT",
+  "devDependencies": {
+    "@types/node": "^22.0.0",
+    "tsx": "^4.0.0",
+    "typescript": "^5.7.0",
+    "vitest": "^4.0.0"
+  }
+}
